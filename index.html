@@ -25,210 +25,304 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,600&display=swap">
 <link rel="preload" as="image" href="escudo.webp" type="image/webp">
-<script src="web.js" defer></script>
+<script src="web.js?v=2" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"XSOOW BOT","applicationCategory":"CommunicationApplication","operatingSystem":"Discord","inLanguage":"es","description":"Bot anti-spam para Discord en español.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
 <style>
-/* Colores y medidas de DESIGN.md. Para cambiar el color de los botones, cambia --azul. */
+/* Colores de DESIGN.md. Para cambiar el color de los botones, cambia --azul. */
 :root {
-  --negro: #000; --carbon: #111; --tinta: #1d1d1f; --porcelana: #f5f5f7; --papel: #fff;
-  --acero: #86868b; --grafito: #6e6e73; --control: #333336; --nube: #e8e8ed;
-  --azul: #0071e3; --azul-2: #0077ed; --enlace: #0066cc; --rojo: #ff3037; --verde: #00d959;
-  --naranja: #ff791b; --naranja-f: #311400;
-  --letra: "SF Pro Display", "SF Pro Text", Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --mono: ui-monospace, "SF Mono", Consolas, Menlo, monospace;
+  --negro: #000; --carbon: #111; --tinta: #1d1d1f; --porcelana: #f5f5f7; --papel: #fff; --gris: #a1a1a6; --acero: #86868b; --grafito: #6e6e73; --control: #333336;
+  --azul: #0071e3; --azul-2: #0a7ff5; --rojo: #ff3037; --verde: #00d959; --naranja: #ff791b; --naranja-f: #311400;
+  --letra: "SF Pro Display", Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: ui-monospace, "SF Mono", "Cascadia Code", Consolas, Menlo, monospace;
+  --sale: cubic-bezier(.16, 1, .3, 1); --bota: cubic-bezier(.34, 1.5, .5, 1);
 }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 84px; color-scheme: dark; -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--negro); color: var(--porcelana); font: 400 17px/1.47 var(--letra); letter-spacing: -.374px; -webkit-font-smoothing: antialiased; }
-h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; color-scheme: dark; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--negro); color: var(--porcelana); font: 400 18px/1.5 var(--letra); letter-spacing: -.014em; font-optical-sizing: auto; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; padding: 0; }
 ul, ol { list-style: none; }
 a { color: inherit; text-underline-offset: 3px; }
-code { font: 400 .92em/1 var(--mono); letter-spacing: 0; white-space: nowrap; }
+button { font: inherit; letter-spacing: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+code { font: 400 .9em/1 var(--mono); letter-spacing: -.02em; white-space: nowrap; }
 :focus-visible { outline: 3px solid var(--azul); outline-offset: 3px; border-radius: 6px; }
-.wrap { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 24px; }
-.oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.wrap { width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 28px; }
 .saltar { position: fixed; left: 12px; top: -60px; z-index: 50; background: var(--papel); color: var(--tinta); padding: 10px 18px; border-radius: 999px; font-weight: 600; }
 .saltar:focus { top: 8px; }
+.oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-/* botones */
-.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 22px; border-radius: 980px; border: 1px solid transparent; background: var(--azul); color: #fff; font: 400 17px/1.2 var(--letra); letter-spacing: -.374px; text-decoration: none; white-space: nowrap; transition: background .2s, color .2s, transform .15s; }
-.btn:hover { background: var(--azul-2); }
-.btn:active { transform: scale(.97); }
+/* letra */
+h1 { font-size: clamp(46px, min(7.4vw, 15.5svh), 112px); line-height: .96; font-weight: 600; letter-spacing: -.05em; text-wrap: balance; }
+h2 { font-size: clamp(40px, 6.4vw, 88px); line-height: 1; font-weight: 600; letter-spacing: -.045em; text-wrap: balance; max-width: 12em; }
+h3 { font-size: clamp(26px, 2.5vw, 34px); line-height: 1.08; font-weight: 600; letter-spacing: -.034em; text-wrap: balance; }
+.intro { margin-top: 22px; font-size: clamp(19px, 1.75vw, 24px); line-height: 1.36; letter-spacing: -.02em; color: var(--gris); max-width: 30em; text-wrap: pretty; }
+.claro .intro, .papel .intro { color: var(--grafito); }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 26px; border-radius: 980px; border: 1px solid transparent; background: var(--azul); color: #fff; font-size: 17px; line-height: 1.2; letter-spacing: -.02em; text-decoration: none; white-space: nowrap; transition: background .25s, color .25s, transform .35s var(--sale); }
+.btn:hover { background: var(--azul-2); transform: scale(1.035); }
+.btn:active { transform: scale(.96); transition-duration: .1s; }
 .btn.borde { background: transparent; border-color: currentColor; color: inherit; }
 .btn.borde:hover { background: var(--porcelana); border-color: var(--porcelana); color: var(--tinta); }
 
 /* barra */
-.barra { position: sticky; top: 0; z-index: 20; background: rgba(17, 17, 17, .86); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); }
+.barra { position: sticky; top: 0; z-index: 30; background: rgba(0, 0, 0, .72); -webkit-backdrop-filter: saturate(180%) blur(22px); backdrop-filter: saturate(180%) blur(22px); }
+.barra.lisa { background: rgba(0, 0, 0, .55); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.leido { position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: rgba(255, 255, 255, .55); transform: scaleX(0); transform-origin: 0 50%; will-change: transform; }
 .barra .wrap { display: flex; align-items: center; gap: 28px; height: 52px; }
-.marca { display: inline-flex; align-items: center; gap: 9px; font-weight: 600; text-decoration: none; margin-right: auto; white-space: nowrap; }
+.marca { display: inline-flex; align-items: center; gap: 9px; font-weight: 600; letter-spacing: -.03em; text-decoration: none; margin-right: auto; white-space: nowrap; }
 .marca svg { width: 24px; height: 24px; }
 .menu { display: flex; align-items: center; gap: 26px; }
-.menu a { font-size: 12px; letter-spacing: -.12px; line-height: 1; color: rgba(255, 255, 255, .8); text-decoration: none; padding: 10px 0; transition: color .2s; }
-.menu a:hover { color: #fff; }
-.barra .btn { min-height: 30px; padding: 0 14px; font-size: 12px; letter-spacing: -.12px; }
+.menu a { position: relative; font-size: 13px; letter-spacing: -.01em; line-height: 1; color: rgba(255, 255, 255, .74); text-decoration: none; padding: 12px 0; transition: color .25s; }
+.menu a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 5px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: 100% 50%; transition: transform .4s var(--sale); }
+.menu a:hover, .menu a.aqui { color: #fff; }
+.menu a:hover::after, .menu a.aqui::after { transform: scaleX(1); transform-origin: 0 50%; }
+.barra .btn { min-height: 32px; padding: 0 15px; font-size: 13px; letter-spacing: -.01em; }
 #menu-b { display: none; }
 
-/* portada */
-.portada { position: relative; overflow: hidden; min-height: min(calc(100svh - 52px), 900px); display: flex; align-items: flex-end; }
-#escudo { position: absolute; width: min(60vw, 800px); aspect-ratio: 1; right: calc(50% - 690px); top: 45%; transform: translateY(-50%); }
+/* escena de portada */
+.escena { position: relative; margin-top: -52px; }
+.fija { position: relative; min-height: max(100svh, 560px); overflow: hidden; display: flex; align-items: flex-end; }
+.anim .escena { height: 440svh; }
+.anim .fija { position: sticky; top: 0; height: max(100svh, 520px); }
+.halo { position: absolute; left: 50%; top: 50%; width: 96vmax; height: 96vmax; margin: -48vmax 0 0 -48vmax; background: radial-gradient(closest-side, rgba(255, 48, 55, .24), transparent); opacity: .6; transform: translate3d(23vw, 0, 0); will-change: transform, opacity; }
+#escudo { --lado: min(58vw, 104svh, 940px); position: absolute; left: 50%; top: 53%; width: var(--lado); height: var(--lado); margin: calc(var(--lado) / -2) 0 0 calc(var(--lado) / -2); transform: translate3d(23vw, 0, 0); will-change: transform; }
 #escudo img, #escudo canvas { position: absolute; inset: 0; width: 100% !important; height: 100% !important; display: block; }
 #escudo canvas { opacity: 0; }
 #escudo.vivo canvas { opacity: 1; }
 #escudo.vivo img { visibility: hidden; }
-.portada .wrap { position: relative; display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; padding-top: 60px; padding-bottom: 56px; }
-h1 { font-size: clamp(44px, 5.6vw, 80px); line-height: 1.05; font-weight: 600; letter-spacing: -.015em; max-width: 9.6em; text-wrap: balance; }
-.portada-t p { margin-top: 20px; max-width: 34em; color: var(--porcelana); font-size: 19px; line-height: 1.42; }
-.capsula { flex: none; display: flex; align-items: center; gap: 22px; padding: 14px 14px 14px 26px; border-radius: 36px; background: var(--control); font-size: 14px; font-weight: 600; line-height: 18px; letter-spacing: -.224px; }
+.portada-t { position: relative; z-index: 3; display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; padding-top: 80px; padding-bottom: clamp(28px, 6svh, 64px); }
+.portada-t h1 { max-width: 7.4em; }
+.portada-t .lema { margin-top: clamp(14px, 2.6svh, 26px); max-width: 27em; font-size: clamp(17px, 1.5vw, 21px); line-height: 1.38; letter-spacing: -.02em; color: #d2d2d7; text-wrap: pretty; }
+.linea-t { display: block; overflow: clip; overflow-clip-margin: .16em; }
+.linea-t > span { display: block; }
+.anim .linea-t > span { animation: sube-linea 1.1s var(--sale) both; animation-delay: calc(var(--i) * 90ms + 80ms); }
+.anim .lema, .anim .capsula { animation: aparece 1s var(--sale) .5s both; }
+@keyframes sube-linea { from { transform: translateY(108%) rotate(3deg); } }
+@keyframes aparece { from { opacity: 0; transform: translateY(22px); } }
+.capsula { flex: none; display: flex; align-items: center; gap: 22px; padding: 12px 12px 12px 26px; border-radius: 40px; background: #2c2c2f; font-size: 15px; font-weight: 600; line-height: 1.3; }
 .capsula span { display: block; font-weight: 400; color: #c7c7cc; }
+.spam { position: absolute; z-index: 4; left: 50%; top: 50%; display: none; align-items: center; gap: 12px; width: max-content; max-width: min(400px, 78vw); padding: 13px 18px 13px 13px; border-radius: 20px; background: #232327; color: #ececee; font-size: 15px; line-height: 1.32; letter-spacing: -.01em; opacity: 0; will-change: transform, opacity; }
+.anim .spam { display: flex; }
+.spam b { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-weight: 600; font-size: 14px; color: #fff; background: var(--c, #5c5c66); }
+.cuenta, .palabras { display: none; }
+.anim .cuenta { display: flex; align-items: baseline; gap: 12px; position: absolute; z-index: 5; left: 50%; bottom: clamp(20px, 5svh, 48px); transform: translateX(-50%); padding: 8px 24px 10px 18px; border-radius: 40px; background: #161618; font-size: 18px; letter-spacing: -.02em; color: #d2d2d7; opacity: 0; white-space: nowrap; }
+.cuenta strong { font-size: 40px; line-height: 1; font-weight: 600; letter-spacing: -.05em; color: var(--porcelana); font-variant-numeric: tabular-nums; min-width: .62em; text-align: right; }
+.anim .palabras { position: absolute; z-index: 5; inset: 52px 0 0; display: grid; place-content: center; text-align: center; font-size: clamp(60px, min(13.4vw, 27svh), 220px); line-height: .9; font-weight: 600; letter-spacing: -.06em; pointer-events: none; }
+.palabras span { display: block; opacity: 0; will-change: transform, opacity; }
 
 /* secciones */
-section { position: relative; }
-.sec { padding: 120px 0; }
-.sec.carbon { background: var(--carbon); }
+.sec { position: relative; padding: clamp(96px, 13vw, 176px) 0; }
+.sec.carbon { background: #0b0b0c; }
 .sec.claro { background: var(--porcelana); color: var(--tinta); }
 .sec.papel { background: var(--papel); color: var(--tinta); }
-h2 { font-size: clamp(34px, 4.4vw, 56px); line-height: 1.07; font-weight: 600; letter-spacing: -.012em; text-wrap: balance; max-width: 15em; }
-.intro { margin-top: 16px; font-size: 21px; line-height: 1.38; letter-spacing: -.2px; color: #a1a1a6; max-width: 34em; }
-.claro .intro, .papel .intro { color: var(--grafito); }
-h3 { font-size: 28px; line-height: 1.14; font-weight: 600; letter-spacing: -.2px; }
+.cab { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 24px 56px; align-items: end; margin-bottom: clamp(40px, 5.5vw, 76px); }
+.cab .intro { margin: 0 0 .5em; }
+.oc { opacity: 0; transform: translateY(44px); }
+.rv { transition: opacity .9s var(--sale), transform 1.1s var(--sale); transition-delay: calc(var(--d, 0) * 90ms); }
 
-/* tarjetas de funciones */
-.mosaico { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 56px; }
-.tj { display: flex; flex-direction: column; border-radius: 28px; background: var(--negro); padding: 36px; min-height: 400px; }
-.tj p.d { margin: 12px 0 28px; color: #a1a1a6; max-width: 30em; }
-.tj .dc { margin-top: auto; }
-.tj.ancha { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; align-items: center; min-height: 420px; }
-.tj.ancha .dc, .tj.ancha p.d { margin-bottom: 0; }
-.etq { display: inline-block; margin-bottom: 14px; padding: 4px 6px; border-radius: 5px; background: var(--naranja-f); color: var(--naranja); font-size: 12px; font-weight: 600; line-height: 16px; letter-spacing: -.12px; }
+/* frase que se enciende */
+.frase { padding: clamp(120px, 20vw, 260px) 0; }
+.frase p { font-size: clamp(34px, 5.7vw, 82px); line-height: 1.08; font-weight: 600; letter-spacing: -.045em; max-width: 14.6em; text-wrap: balance; }
+.anim .frase i { font-style: normal; opacity: .16; }
+.frase i { font-style: normal; }
+.frase .r { color: var(--rojo); }
 
-/* maqueta de Discord */
-.dc { border-radius: 20px; background: #1a1a1e; padding: 18px; font-size: 14px; line-height: 1.43; letter-spacing: -.1px; color: #dbdee1; }
-.m { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 14px; }
+/* mosaico */
+.mosaico { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 20px; }
+.tj { position: relative; display: flex; flex-direction: column; gap: 28px; border-radius: 28px; background: var(--carbon); padding: clamp(24px, 2.7vw, 38px); overflow: hidden; transition: background .4s; }
+.tj:hover { background: #161618; }
+.tj p.d { margin-top: 12px; color: var(--gris); max-width: 27em; letter-spacing: -.016em; }
+.tj .demo { margin-top: auto; }
+.c7 { grid-column: span 7; } .c5 { grid-column: span 5; } .c6 { grid-column: span 6; } .c4 { grid-column: span 4; } .c8 { grid-column: span 8; } .c12 { grid-column: 1 / -1; }
+.etq { display: inline-block; margin-bottom: 14px; padding: 4px 7px; border-radius: 5px; background: var(--naranja-f); color: var(--naranja); font-size: 12px; font-weight: 600; line-height: 16px; letter-spacing: -.01em; }
+.dc { border-radius: 20px; background: #1c1c20; padding: 18px; font-size: 15px; line-height: 1.42; letter-spacing: -.01em; color: #dbdee1; }
+.m { display: grid; grid-template-columns: 38px minmax(0, 1fr); gap: 12px; }
 .m + .m { margin-top: 16px; }
-.av { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: #4e5058; color: #fff; font-weight: 600; }
-.av svg { width: 40px; height: 40px; border-radius: 50%; }
+.av { width: 38px; height: 38px; border-radius: 50%; overflow: hidden; display: grid; place-items: center; background: #5c5c66; color: #fff; font-weight: 600; font-size: 15px; }
+.av svg { width: 38px; height: 38px; }
 .q { font-weight: 600; color: #f2f3f5; }
 .q i { font-style: normal; font-weight: 400; font-size: 12px; color: #949ba4; margin-left: 8px; }
 .q b { font-size: 10px; font-weight: 600; background: #5865f2; color: #fff; border-radius: 4px; padding: 2px 5px; margin-left: 6px; vertical-align: 1px; letter-spacing: 0; }
-.emb { margin-top: 6px; border-left: 4px solid var(--rojo); border-radius: 4px; background: #242429; padding: 12px 14px; }
-.emb strong { display: block; color: #f2f3f5; font-weight: 600; font-size: 15px; }
-.emb dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 18px; margin-top: 10px; }
-.emb dl .t { grid-column: 1 / -1; }
-.emb dt { font-weight: 600; color: #f2f3f5; }
-.emb p + p, .emb ul { margin-top: 8px; }
-.emb li::before { content: "• "; }
-.priv { margin-top: 8px; font-size: 12px; color: #949ba4; }
-.baja { opacity: .5; text-decoration: line-through; }
-.esc li { display: grid; grid-template-columns: 28px 1fr; gap: 12px; align-items: center; padding: 11px 0; border-top: 1px solid #303036; }
-.esc li:first-child { border: 0; }
-.esc b { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: #303036; color: #f2f3f5; font-size: 13px; }
-.esc li:last-child b { background: #d70015; }
-.foto { display: grid; place-items: center; height: 96px; margin-top: 6px; border-radius: 10px; background: #2b2b31; color: #949ba4; font-weight: 600; max-width: 240px; }
+.emb { margin-top: 6px; border-left: 4px solid var(--rojo); border-radius: 4px 12px 12px 4px; background: #27272c; padding: 13px 16px; }
+.emb strong { display: block; color: #f2f3f5; font-weight: 600; font-size: 16px; letter-spacing: -.02em; }
+.emb dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 18px; margin-top: 10px; }
+.emb .t { grid-column: 1 / -1; }
+.emb dt { font-size: 13px; color: #949ba4; }
+.emb dd { color: #f2f3f5; }
+.tacha { position: relative; display: inline; background: linear-gradient(var(--rojo), var(--rojo)) 0 56% / 100% 2px no-repeat; color: #85868c; }
+.escribe { display: flex; gap: 5px; padding: 8px 0; }
+.escribe i { width: 7px; height: 7px; border-radius: 50%; background: #949ba4; }
+.dm-b { position: relative; }
+.dm-b .escribe { position: absolute; left: 0; top: 0; opacity: 0; }
+.tj.c12 { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); align-items: center; gap: 28px 56px; padding-block: clamp(32px, 4.6vw, 64px); }
+.tj.c12 .demo { margin: 0; }
+.falso { font-size: clamp(44px, 9.4vw, 132px); line-height: 1; font-weight: 600; letter-spacing: -.05em; color: #55555b; overflow-wrap: anywhere; }
+.falso em { font-style: normal; color: var(--rojo); display: inline-block; }
+.falso + p { margin-top: 20px; color: var(--gris); font-size: 16px; }
+.falso + p b { color: var(--porcelana); font-weight: 600; }
+.esc { position: relative; display: grid; gap: 22px; padding-left: 46px; }
+.esc::before { content: ""; position: absolute; left: 15px; top: 16px; bottom: 16px; width: 2px; background: linear-gradient(#55555b, var(--rojo)); transform-origin: 0 0; }
+.esc li { position: relative; font-weight: 600; letter-spacing: -.02em; line-height: 1.25; min-height: 32px; }
+.esc li span { display: block; font-weight: 400; font-size: 15px; color: var(--gris); }
+.esc li::before { content: attr(data-n); position: absolute; left: -46px; top: 0; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: #3a3a3e; font-size: 14px; }
+.esc li:last-child::before { background: #d70015; }
+.foto { position: relative; overflow: hidden; height: 150px; border-radius: 16px; display: grid; place-content: center; text-align: center; background: linear-gradient(120deg, #3b1d05, #6b1010 60%, #2a0710); color: #ffd9a8; font-weight: 600; font-size: 30px; line-height: 1; letter-spacing: -.04em; }
+.foto small { display: block; margin-top: 8px; font-size: 13px; font-weight: 400; letter-spacing: -.01em; opacity: .8; }
+.foto::after { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 34%; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .55)); border-right: 2px solid #fff; transform: translateX(310%); }
+.foto-r { margin-top: 14px; font-size: 16px; color: var(--gris); }
+.foto-r b { color: var(--porcelana); font-weight: 600; }
+.barras { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; align-items: end; height: 150px; }
+.barras i { display: block; height: calc(var(--v) * 1%); border-radius: 8px; background: #3a3a3e; transform-origin: 50% 100%; }
+.barras i:last-child { background: var(--rojo); }
+.barras + p { margin-top: 14px; font-size: 16px; color: var(--gris); }
+
+/* las tarjetas se actúan al llegar y al pasar el puntero */
+.anim .demo.toca .d1 { animation: aparece .7s var(--sale) .1s both; }
+.anim .demo.toca .tacha { animation: tacha 1s 1s cubic-bezier(.7, 0, .2, 1) both; }
+.anim .demo.toca .d2 { animation: aparece .9s var(--sale) 1.7s both; }
+.anim .demo.toca .d3 { animation: aparece .7s var(--sale) 2.1s both; }
+@keyframes tacha { from { background-size: 0 2px; color: #dbdee1; } }
+.anim .demo.toca .escribe { animation: escribe-v 1.7s linear both; }
+.anim .demo.toca .escribe i { animation: punto .55s ease-in-out infinite alternate; }
+.anim .demo.toca .escribe i:nth-child(2) { animation-delay: .15s; } .anim .demo.toca .escribe i:nth-child(3) { animation-delay: .3s; }
+.anim .demo.toca .dm-t { animation: aparece .8s var(--sale) 1.7s both; }
+@keyframes escribe-v { 0%, 92% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes punto { to { transform: translateY(-5px); opacity: .5; } }
+.anim .demo.toca .falso em { animation: delata .9s 1s var(--bota) both; }
+@keyframes delata { 0% { color: #55555b; transform: none; } 45% { transform: translateY(-16%) scale(1.32); } 100% { color: var(--rojo); transform: none; } }
+.anim .demo.toca .esc::before { animation: baja 1.9s .2s cubic-bezier(.6, 0, .3, 1) both; }
+@keyframes baja { from { transform: scaleY(0); } }
+.anim .demo.toca .esc li { animation: aparece .7s var(--sale) calc(var(--i) * .65s + .15s) both; }
+.anim .demo.toca .foto::after { animation: escanea 1.5s .3s cubic-bezier(.5, 0, .3, 1) both; }
+@keyframes escanea { from { transform: translateX(-110%); } }
+.anim .demo.toca .foto { animation: apaga .7s 1.7s both; }
+@keyframes apaga { from { filter: none; } }
+.foto { filter: saturate(.15) brightness(.55); }
+.anim .demo.toca .barras i { animation: crece 1s var(--bota) calc(var(--i) * 80ms + .1s) both; }
+@keyframes crece { from { transform: scaleY(0); } }
 
 /* detector */
-.modulo { margin-top: 56px; border-radius: 28px; background: var(--carbon); color: var(--porcelana); padding: 56px; }
-.modulo-a { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; align-items: center; }
-.modulo .intro { color: #a1a1a6; }
-#medidor { border-radius: 28px; background: var(--negro); padding: 28px; }
-#medidor .frase { font-weight: 600; font-size: 19px; line-height: 1.38; }
-.suma { margin-top: 20px; }
-.suma li { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-top: 1px solid #2a2a2c; transition: opacity .45s, transform .45s; }
-.suma li b { color: var(--rojo); font-weight: 600; font-variant-numeric: tabular-nums; }
-.suma li:nth-child(2) { transition-delay: .3s; }
-.marcador { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; padding-top: 20px; border-top: 1px solid #2a2a2c; }
-.marcador strong { font-size: 80px; line-height: .9; font-weight: 600; letter-spacing: -.02em; color: var(--rojo); font-variant-numeric: tabular-nums; }
-.marcador strong + span { color: var(--acero); margin-right: auto; padding-bottom: 6px; }
-.marcador p { text-align: right; color: #a1a1a6; font-size: 14px; line-height: 1.43; letter-spacing: -.224px; }
-.marcador p b { color: var(--porcelana); font-weight: 600; }
-.espera .suma li { opacity: 0; transform: translateY(8px); }
-.fichas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 40px; }
-.fichas li { border-radius: 28px; background: var(--negro); padding: 20px 22px 24px; min-height: 148px; }
-.fichas strong { display: block; font-weight: 600; line-height: 1.24; }
-.fichas span:not(.etq) { display: block; margin-top: 6px; color: #a1a1a6; font-size: 14px; line-height: 1.43; letter-spacing: -.224px; }
-.fichas .etq { margin: 0 0 10px; }
-
-/* pasos */
-.pasos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 56px; }
-.pasos li { border-radius: 28px; background: var(--carbon); padding: 32px; display: flex; flex-direction: column; }
-.pasos h3 { font-size: 24px; }
-.pasos p { margin-top: 10px; color: #a1a1a6; }
-.pasos .cmd { margin: 28px 0 0; order: 3; padding: 14px 16px; border-radius: 14px; background: var(--negro); font: 400 14px/1.4 var(--mono); letter-spacing: 0; overflow-wrap: anywhere; }
-.pasos .hueco { flex: 1; order: 2; }
-
-/* comandos */
-.cmds { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 56px; align-items: start; }
-.grupo { border-radius: 28px; background: var(--negro); padding: 30px 32px 18px; }
-.grupo h3 { font-size: 21px; }
-.grupo dl { margin-top: 14px; }
-.grupo dl > div { display: grid; grid-template-columns: 148px minmax(0, 1fr); gap: 16px; align-items: baseline; padding: 12px 0; border-top: 1px solid #242426; }
-.grupo dt code { color: var(--porcelana); }
-.grupo dd { color: #a1a1a6; font-size: 15px; line-height: 1.4; letter-spacing: -.2px; }
+.det { border-radius: 36px; background: var(--carbon); color: var(--porcelana); padding: clamp(22px, 4.4vw, 60px); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(28px, 5vw, 72px); align-items: stretch; }
+.ops { display: grid; gap: 10px; align-content: center; }
+.ops button { position: relative; text-align: left; padding: 18px 22px; border-radius: 22px; background: #1c1c1f; color: var(--gris); line-height: 1.34; letter-spacing: -.018em; transition: background .3s, color .3s, transform .5s var(--sale); }
+.ops button:hover { background: #262629; color: var(--porcelana); }
+.ops button[aria-pressed="true"] { background: var(--porcelana); color: var(--tinta); font-weight: 600; transform: translateX(10px); }
+.marcador { display: flex; flex-direction: column; justify-content: center; }
+.marcador .n { display: flex; align-items: flex-end; gap: 16px; }
+.marcador .n strong { font-size: clamp(120px, 18vw, 250px); line-height: .74; font-weight: 600; letter-spacing: -.07em; color: var(--rojo); font-variant-numeric: tabular-nums; transition: color .4s; }
+.marcador .n span { font-size: 21px; letter-spacing: -.02em; color: var(--gris); }
+.marcador.ok .n strong { color: var(--verde); }
+.regla { position: relative; height: 10px; margin: 44px 0 34px; border-radius: 9px; background: #2a2a2d; }
+.regla i { position: absolute; inset: 0; border-radius: 9px; background: var(--rojo); transform-origin: 0 50%; transform: scaleX(var(--x, .58)); transition: transform .9s var(--sale), background .4s; }
+.marcador.ok .regla i { background: var(--verde); }
+.regla b { position: absolute; top: -5px; width: 2px; height: 20px; background: var(--porcelana); }
+.regla b::after { content: attr(data-t); position: absolute; top: 24px; left: 0; font-size: 13px; font-weight: 400; color: var(--gris); white-space: nowrap; letter-spacing: -.01em; }
+.sen { min-height: 116px; margin-top: 6px; }
+.sen li { display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; font-size: 17px; border-top: 1px solid #28282b; animation: aparece .5s var(--sale) calc(var(--i, 0) * 80ms) both; }
+.sen li b { color: var(--rojo); font-weight: 600; }
+.fallo { margin-top: 16px; font-size: 21px; font-weight: 600; letter-spacing: -.03em; }
+.fallo span { font-weight: 400; color: var(--gris); }
+.fichas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: clamp(40px, 5vw, 72px); column-gap: 40px; }
+.fichas li { border-top: 1px solid #d2d2d7; padding: 20px 0 30px; }
+.fichas strong { display: block; font-size: 21px; font-weight: 600; letter-spacing: -.03em; line-height: 1.2; }
+.fichas span:not(.etq) { display: block; margin-top: 6px; color: var(--grafito); font-size: 16px; line-height: 1.42; }
+.fichas .etq { margin: 0 0 0 8px; vertical-align: 3px; background: #ffead9; color: #9c3a00; }
 
 /* panel */
-.vista { margin-top: 48px; border-radius: 28px; background: var(--carbon); padding: 20px; display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 20px; }
-.vista .lado { padding: 8px; }
-.vista .sv { display: flex; align-items: center; gap: 10px; padding: 10px; border-radius: 16px; font-size: 14px; letter-spacing: -.224px; color: #a1a1a6; }
-.vista .sv.on { background: var(--control); color: var(--porcelana); font-weight: 600; }
-.vista .sv i { width: 28px; height: 28px; border-radius: 50%; background: #48484a; display: grid; place-items: center; font: 600 12px/1 var(--letra); color: #fff; }
-.vista .mesa { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-.vista .caja { border-radius: 24px; background: var(--negro); padding: 22px; font-size: 14px; letter-spacing: -.224px; }
-.vista .caja > b { display: block; font-size: 17px; letter-spacing: -.374px; }
-.vista .caja p { color: var(--acero); margin-top: 4px; }
-.fila { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 16px; }
-.inter { flex: none; width: 46px; height: 28px; border-radius: 99px; background: #48484a; position: relative; }
-.inter::after { content: ""; position: absolute; left: 3px; top: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; }
+.vista { border-radius: 32px; background: var(--carbon); padding: 20px; display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 20px; }
+.anim .vista { transform: perspective(1500px) rotateX(calc((1 - var(--v, 1)) * 34deg)) scale(calc(.86 + var(--v, 1) * .14)); transform-origin: 50% 0; opacity: calc(.35 + var(--v, 1) * .65); will-change: transform; }
+.sv { display: flex; align-items: center; gap: 11px; padding: 11px; border-radius: 18px; font-size: 15px; color: var(--gris); }
+.sv.on { background: var(--control); color: var(--porcelana); font-weight: 600; }
+.sv i { width: 30px; height: 30px; border-radius: 50%; background: #48484a; display: grid; place-items: center; font: 600 13px/1 var(--letra); color: #fff; }
+.mesa { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.caja { border-radius: 24px; background: var(--negro); padding: 24px; font-size: 15px; }
+.caja > b { display: block; font-size: 20px; font-weight: 600; letter-spacing: -.03em; }
+.caja p { color: var(--gris); margin-top: 4px; }
+.fila { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 18px; }
+.inter { flex: none; width: 50px; height: 30px; border-radius: 99px; background: #48484a; position: relative; }
+.inter::after { content: ""; position: absolute; left: 3px; top: 3px; width: 24px; height: 24px; border-radius: 50%; background: #fff; }
 .inter.on { background: var(--porcelana); }
-.inter.on::after { left: 21px; background: var(--tinta); }
-.trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin-top: 16px; padding: 4px; border-radius: 99px; background: #1c1c1e; text-align: center; }
-.trio span { padding: 9px 0; border-radius: 99px; }
-.trio .on { background: var(--porcelana); color: var(--tinta); font-weight: 600; }
-.mas { margin-top: 32px; }
+.inter.on::after { transform: translateX(20px); background: var(--tinta); }
+.trio { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 18px; padding: 4px; border-radius: 99px; background: #1c1c1e; text-align: center; }
+.trio::before { content: ""; position: absolute; left: 4px; top: 4px; bottom: 4px; width: calc((100% - 8px) / 3); border-radius: 99px; background: var(--porcelana); transform: translateX(100%); }
+.trio span { position: relative; padding: 10px 0; }
+.trio .on { color: var(--tinta); font-weight: 600; }
+.anim .vista.toca .trio::before { animation: desliza 2.4s 1s cubic-bezier(.6, 0, .2, 1) both; }
+@keyframes desliza { 0% { transform: translateX(0); } 45% { transform: translateX(200%); } 100% { transform: translateX(100%); } }
+.anim .vista.toca .inter.on { animation: prende .4s 1.4s both; } .anim .vista.toca .inter.on::after { animation: prende-b .5s 1.4s var(--bota) both; }
+@keyframes prende { from { background: #48484a; } } @keyframes prende-b { from { transform: none; background: #fff; } }
+.mas { margin-top: 36px; }
+
+/* pasos */
+.pasos { counter-reset: p; border-top: 1px solid #2a2a2d; }
+.pasos li { counter-increment: p; display: grid; grid-template-columns: 1.1fr 4fr 4fr 4.4fr; gap: 28px; align-items: center; padding: clamp(28px, 3.6vw, 48px) 0; border-bottom: 1px solid #2a2a2d; }
+.pasos li::before { content: counter(p); font-size: clamp(56px, 7.5vw, 108px); line-height: .8; font-weight: 600; letter-spacing: -.06em; color: #48484c; }
+.pasos p { color: var(--gris); }
+.pasos .cmd { justify-self: end; max-width: 100%; padding: 15px 20px; border-radius: 16px; background: var(--carbon); color: var(--porcelana); font: 400 15px/1.4 var(--mono); letter-spacing: -.02em; overflow-wrap: anywhere; }
+.pasos .cmd::after { content: ""; display: inline-block; width: 8px; height: 1.1em; margin-left: 3px; vertical-align: -.2em; background: var(--azul); animation: cursor 1.1s steps(2, jump-none) 6; opacity: 0; }
+@keyframes cursor { from { opacity: 1; } to { opacity: 0; } }
 
 /* planes */
-.planes { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 24px; margin-top: 56px; }
-.plan { border-radius: 28px; background: var(--papel); padding: 40px; display: flex; flex-direction: column; }
-.plan.pro { background: var(--carbon); color: var(--porcelana); }
-.plan h3 { font-size: 34px; }
-.plan .sub { margin-top: 6px; color: var(--grafito); }
-.plan.pro .sub, .plan.pro small { color: #a1a1a6; }
-.lista { margin: 26px 0 32px; }
-.lista li { position: relative; padding: 7px 0 7px 28px; }
-.lista li::before { content: ""; position: absolute; left: 2px; top: 13px; width: 12px; height: 6px; border: solid currentColor; border-width: 0 0 2px 2px; transform: rotate(-45deg); }
+.planes { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 20px; }
+.plan { border-radius: 32px; background: var(--papel); padding: clamp(26px, 3.4vw, 48px); display: flex; flex-direction: column; }
+.plan.pro { background: var(--tinta); color: var(--porcelana); }
+.plan h3 { font-size: clamp(38px, 4.4vw, 60px); letter-spacing: -.045em; line-height: 1; }
+.plan .sub { margin-top: 12px; color: var(--grafito); }
+.plan.pro .sub, .plan.pro small, .plan .nota { color: var(--gris); }
+.lista { margin: 28px 0 36px; }
+.lista li { position: relative; padding: 8px 0 8px 32px; }
+.lista li::before { content: ""; position: absolute; left: 2px; top: 15px; width: 14px; height: 7px; border: solid currentColor; border-width: 0 0 2px 2px; transform: rotate(-45deg); }
 .plan .btn { align-self: flex-start; margin-top: auto; }
-.precios { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0 0 14px; }
-.precios > div { border-radius: 20px; background: var(--negro); padding: 18px; }
-.precios dt { color: #a1a1a6; font-size: 14px; letter-spacing: -.224px; }
-.precios dd { font-size: 28px; line-height: 1.2; font-weight: 600; letter-spacing: -.3px; }
-.precios dd small { display: block; margin-top: 4px; font-size: 12px; font-weight: 400; letter-spacing: -.12px; }
-.plan .nota { font-size: 14px; letter-spacing: -.224px; color: #a1a1a6; margin-bottom: 26px; }
-.pago { margin-top: 24px; border-radius: 28px; background: var(--papel); padding: 40px; }
-.pago ol { counter-reset: p; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; margin-top: 24px; }
-.pago li { counter-increment: p; font-size: 15px; line-height: 1.45; letter-spacing: -.2px; color: #424245; border-top: 1px solid #d2d2d7; padding-top: 16px; }
-.pago li::before { content: counter(p); display: block; font-size: 28px; font-weight: 600; line-height: 1.14; color: var(--tinta); margin-bottom: 8px; }
-.pago code { color: var(--tinta); }
-.pago > p { margin-top: 8px; color: var(--grafito); max-width: 42em; }
+.precios { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin: auto 0 20px; border-top: 1px solid #424245; padding-top: 24px; }
+.precios dt { color: var(--gris); font-size: 15px; }
+.precios dd { margin-top: 4px; font-size: clamp(26px, 2.9vw, 40px); line-height: 1.05; font-weight: 600; letter-spacing: -.05em; }
+.precios small { display: block; margin-top: 8px; font-size: 14px; font-weight: 400; letter-spacing: -.01em; }
+.plan .nota { font-size: 15px; line-height: 1.42; }
+.pago { margin-top: 20px; border-radius: 32px; background: var(--papel); padding: clamp(26px, 3.4vw, 48px); display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 32px 56px; }
+.pago > div p { margin-top: 12px; color: var(--grafito); }
+.pago ol { counter-reset: q; }
+.pago li { counter-increment: q; display: grid; grid-template-columns: 40px 1fr; padding: 14px 0; border-top: 1px solid #d2d2d7; }
+.pago li:first-child { border: 0; padding-top: 0; }
+.pago li::before { content: counter(q); font-weight: 600; }
+
+/* comandos */
+.tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 34px; }
+.tabs button { min-height: 44px; padding: 0 20px; border-radius: 980px; color: var(--gris); transition: background .3s, color .3s; }
+.tabs button:hover { background: #1c1c1f; color: var(--porcelana); }
+.tabs button[aria-selected="true"] { background: var(--porcelana); color: var(--tinta); font-weight: 600; }
+.grupo h3 { margin: 44px 0 8px; }
+.anim .grupo h3 { display: none; }
+.anim .grupo[hidden] { display: none; }
+.grupo dl > div { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 20px; align-items: baseline; padding: 20px 0; border-top: 1px solid #242427; transition: padding .5s var(--sale), background .3s; }
+.anim .grupo dl > div { animation: aparece .6s var(--sale) calc(var(--i, 0) * 60ms) both; }
+.grupo dl > div:hover { padding-left: 14px; }
+.grupo dt code { font-size: clamp(20px, 2.2vw, 29px); letter-spacing: -.05em; }
+.grupo dd { color: var(--gris); font-size: 18px; }
 
 /* preguntas */
 .preg { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 56px; align-items: start; }
-details { border-top: 1px solid #2a2a2c; }
-details:last-child { border-bottom: 1px solid #2a2a2c; }
-summary { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 20px 0; cursor: pointer; font-size: 19px; line-height: 1.3; font-weight: 600; list-style: none; }
+.preg h2 { font-size: clamp(38px, 4.8vw, 66px); position: sticky; top: 92px; }
+details { border-top: 1px solid #2a2a2d; interpolate-size: allow-keywords; }
+details:last-child { border-bottom: 1px solid #2a2a2d; }
+details::details-content { block-size: 0; overflow: clip; opacity: 0; transition: block-size .5s var(--sale), opacity .4s, content-visibility .5s allow-discrete; }
+details[open]::details-content { block-size: auto; opacity: 1; }
+summary { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 24px 0; cursor: pointer; font-size: clamp(20px, 1.9vw, 25px); line-height: 1.2; font-weight: 600; letter-spacing: -.032em; list-style: none; }
 summary::-webkit-details-marker { display: none; }
-summary::after { content: ""; flex: none; width: 10px; height: 10px; border: solid var(--acero); border-width: 0 2px 2px 0; transform: translateY(-3px) rotate(45deg); transition: transform .25s, border-color .2s; }
+summary::after { content: ""; flex: none; width: 11px; height: 11px; border: solid var(--acero); border-width: 0 2px 2px 0; transform: translateY(-3px) rotate(45deg); transition: transform .5s var(--sale), border-color .25s; }
 summary:hover::after { border-color: var(--porcelana); }
 details[open] summary::after { transform: translateY(3px) rotate(225deg); }
-details p { padding: 0 36px 24px 0; color: #a1a1a6; }
+details p { padding: 0 44px 28px 0; color: var(--gris); }
 details a { color: var(--porcelana); }
 
 /* cierre */
-.dos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 48px; }
-.dos > div { border-radius: 28px; background: var(--negro); padding: 36px; display: flex; flex-direction: column; align-items: flex-start; }
-.dos p { margin: 10px 0 28px; color: #a1a1a6; }
+.dos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.dos > div { border-radius: 28px; background: var(--carbon); padding: clamp(26px, 3vw, 42px); display: flex; flex-direction: column; align-items: flex-start; }
+.dos p { margin: 12px 0 30px; color: var(--gris); }
 .dos .btn { margin-top: auto; }
-.cierre { text-align: center; padding: 144px 0; }
-.cierre h2 { margin: 0 auto; font-size: clamp(38px, 5.2vw, 64px); }
-.cierre .intro { margin: 16px auto 32px; }
-footer { background: var(--carbon); color: #a1a1a6; font-size: 12px; letter-spacing: -.12px; }
+.cierre { position: relative; overflow: hidden; text-align: center; padding: clamp(110px, 15vw, 200px) 0 0; }
+.cierre h2 { margin: 0 auto; font-size: clamp(46px, 8.6vw, 128px); letter-spacing: -.055em; line-height: .94; max-width: 9em; }
+.cierre .intro { margin: 26px auto 36px; }
+.cierre img { display: block; width: min(92vw, 760px); height: auto; margin: 10px auto -22%; transform: translateY(calc((1 - var(--v, 1)) * 160px)); }
+footer { position: relative; background: var(--carbon); color: var(--gris); font-size: 13px; letter-spacing: -.005em; }
 footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 28px; padding-top: 22px; padding-bottom: 22px; }
 footer nav { display: flex; flex-wrap: wrap; gap: 2px 24px; }
 footer a { text-decoration: none; padding: 6px 0; }
@@ -236,54 +330,55 @@ footer p { padding: 6px 0; }
 footer a:hover { color: var(--porcelana); text-decoration: underline; }
 
 @media (max-width: 1040px) {
-  .portada { min-height: 0; }
-  #escudo { position: relative; right: auto; top: auto; transform: none; width: min(82vw, 540px); margin: 0 auto -64px; }
-  .portada { flex-direction: column; align-items: stretch; }
-  .portada .wrap { flex-direction: column; align-items: flex-start; padding-top: 0; }
   .menu { display: none; }
-  #menu-b { display: grid; place-items: center; width: 44px; height: 44px; margin-right: -12px; background: none; border: 0; color: inherit; cursor: pointer; order: 3; }
-  #menu-b i, #menu-b i::before { content: ""; display: block; width: 18px; height: 1.5px; background: currentColor; transition: transform .25s; }
+  #menu-b { display: grid; place-items: center; width: 44px; height: 44px; margin-right: -12px; order: 3; }
+  #menu-b i, #menu-b i::before { content: ""; display: block; width: 18px; height: 1.5px; background: currentColor; transition: transform .35s var(--sale); }
   #menu-b i::before { transform: translateY(7px); }
   #menu-b i { transform: translateY(-3.5px); }
   #menu-b[aria-expanded="true"] i { transform: rotate(45deg); }
   #menu-b[aria-expanded="true"] i::before { transform: rotate(-90deg); }
   .barra .wrap { gap: 14px; }
-  .menu.abierto { display: flex; flex-direction: column; align-items: stretch; gap: 0; position: absolute; left: 0; right: 0; top: 52px; background: var(--carbon); padding: 8px 24px 28px; max-height: calc(100dvh - 52px); overflow: auto; }
-  .menu.abierto a { font-size: 24px; font-weight: 600; letter-spacing: -.2px; padding: 14px 0; color: var(--porcelana); }
-  .modulo-a, .tj.ancha, .preg { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+  .menu.abierto { display: flex; flex-direction: column; align-items: stretch; gap: 0; position: absolute; left: 0; right: 0; top: 52px; background: var(--negro); padding: 8px 28px 28px; height: calc(100dvh - 52px); overflow: auto; }
+  .menu.abierto a { font-size: 34px; font-weight: 600; letter-spacing: -.045em; padding: 13px 0; color: var(--porcelana); animation: aparece .6s var(--sale) both; }
+  .menu.abierto a::after { display: none; }
+  .cab, .det, .preg, .pago { grid-template-columns: minmax(0, 1fr); }
+  .cab { gap: 18px; }
+  .preg h2 { position: static; }
+  .c7, .c5, .c4, .c8 { grid-column: span 6; }
+  .tj.c12 { grid-template-columns: minmax(0, 1fr); }
   .planes { grid-template-columns: minmax(0, 1fr); }
-  .pago ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .cmds { grid-template-columns: minmax(0, 1fr); }
+  .pasos li { grid-template-columns: 90px 1fr; }
+  .pasos li > * { grid-column: 2; }
+  .pasos li::before { grid-row: 1 / span 3; align-self: start; }
+  .pasos .cmd { justify-self: start; }
+  .portada-t { flex-direction: column; align-items: flex-start; gap: 24px; }
+  #escudo { --lado: min(94vw, 62svh); top: 33%; transform: none; }
+  .halo { transform: none; }
 }
 @media (max-width: 760px) {
-  .sec { padding: 80px 0; }
+  body { font-size: 17px; }
   .wrap { padding: 0 20px; }
-  .intro { font-size: 19px; }
-  .mosaico, .pasos, .dos, .fichas { grid-template-columns: minmax(0, 1fr); }
-  .mosaico, .modulo, .pasos, .cmds, .planes { margin-top: 36px; }
-  .mosaico, .pasos, .dos, .cmds { gap: 16px; }
-  .tj, .plan, .pago, .modulo, .dos > div { padding: 24px; }
-  .tj { min-height: 0; }
-  .tj.ancha { gap: 28px; min-height: 0; }
-  .grupo { padding: 24px 24px 12px; }
-  .fichas { gap: 12px; margin-top: 28px; }
-  .fichas li { min-height: 0; }
-  .modulo { padding: 28px 16px 16px; }
-  .modulo-a > div:first-child { padding: 0 8px; }
-  #medidor { padding: 22px; }
-  .capsula { width: 100%; justify-content: space-between; padding-left: 22px; gap: 14px; }
-  .grupo dl > div { grid-template-columns: minmax(0, 1fr); gap: 4px; }
-  .vista { grid-template-columns: minmax(0, 1fr); padding: 12px; gap: 12px; }
+  .c7, .c5, .c6, .c4, .c8 { grid-column: 1 / -1; }
+  .mosaico { gap: 14px; }
+  .capsula { width: 100%; justify-content: space-between; padding-left: 22px; }
+  .fichas { grid-template-columns: minmax(0, 1fr); }
+  .fichas li { padding-bottom: 20px; }
+  .ops button[aria-pressed="true"] { transform: none; }
+  .emb dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .vista { grid-template-columns: minmax(0, 1fr); padding: 12px; }
   .vista .lado { display: none; }
-  .vista .mesa { grid-template-columns: minmax(0, 1fr); gap: 12px; }
-  .precios { grid-template-columns: minmax(0, 1fr); gap: 8px; }
-  .precios > div { display: flex; justify-content: space-between; align-items: center; }
+  .mesa, .dos { grid-template-columns: minmax(0, 1fr); }
+  .precios { grid-template-columns: minmax(0, 1fr); gap: 0; padding-top: 6px; }
+  .precios > div { display: flex; justify-content: space-between; align-items: center; padding: 14px 0; border-bottom: 1px solid #333336; }
   .precios dd { text-align: right; }
-  .plan .btn, .cierre .btn, .dos .btn { width: 100%; }
-  .pago ol { grid-template-columns: minmax(0, 1fr); gap: 20px; }
-  .cierre { padding: 96px 0; }
+  .precios small { margin-top: 4px; }
+  .plan .btn, .dos .btn { width: 100%; }
+  .pasos li { grid-template-columns: 56px 1fr; gap: 14px; }
+  .grupo dl > div { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .tabs { flex-wrap: nowrap; overflow-x: auto; margin: 0 -20px 26px; padding: 0 20px; scrollbar-width: none; }
+  .tabs button { flex: none; }
+  .spam { font-size: 14px; }
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; } }
 </style>
 </head>
 <body>
@@ -291,132 +386,80 @@ footer a:hover { color: var(--porcelana); text-decoration: underline; }
 
 <header class="barra">
   <div class="wrap">
-    <a class="marca" href="#inicio">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#e11d2e"/><path d="M16 6l8 3v7c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V9z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><path d="M12 16.5l3 3 5-6" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      XSOOW BOT
-    </a>
+    <a class="marca" href="#inicio"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#e11d2e"/><path d="M16 6l8 3v7c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V9z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><path d="M12 16.5l3 3 5-6" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>XSOOW BOT</a>
     <button id="menu-b" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú"><i></i></button>
     <nav class="menu" id="menu" aria-label="Principal">
       <a href="#funciones">Funciones</a>
-      <a href="#detecta">Qué detecta</a>
+      <a href="#detecta">Detector</a>
+      <a href="#panel">Panel</a>
       <a href="#empezar">Cómo empezar</a>
-      <a href="#comandos">Comandos</a>
       <a href="#planes">Planes</a>
+      <a href="#comandos">Comandos</a>
       <a href="#preguntas">Preguntas</a>
-      <a href="panel.html">Panel</a>
     </nav>
     <a class="btn" href="https://discord.com/oauth2/authorize?client_id=1562932609909264404&amp;scope=bot%20applications.commands&amp;permissions=1099511720964">Añadir a Discord</a>
   </div>
 </header>
 
 <main id="inicio">
-  <section class="portada">
-    <div id="escudo"><img src="escudo.webp" width="1200" height="1200" alt="" fetchpriority="high"></div>
-    <div class="wrap">
-      <div class="portada-t">
-        <h1>Frena el spam antes de que lo vea tu comunidad</h1>
-        <p>XSOOW BOT es el anti-spam en español para tu servidor de Discord. Borra invitaciones, enlaces y estafas, y le explica al usuario por qué.</p>
+  <section class="escena" id="escena">
+    <div class="fija">
+      <div class="halo" aria-hidden="true"></div>
+      <div id="escudo"><img src="escudo.webp" width="1200" height="1200" alt="" fetchpriority="high"></div>
+      <div class="wrap portada-t" id="portada">
+        <div>
+          <h1><span class="linea-t" style="--i:0"><span>Frena el spam</span></span><span class="linea-t" style="--i:1"><span>antes de que</span></span><span class="linea-t" style="--i:2"><span>lo vean.</span></span></h1>
+          <p class="lema">XSOOW BOT es el anti-spam en español para tu servidor de Discord. Borra invitaciones, enlaces y estafas, y explica por qué.</p>
+        </div>
+        <div class="capsula">
+          <p>Gratis para siempre<span>7 días de Premium al añadirlo</span></p>
+          <a class="btn" href="https://discord.com/oauth2/authorize?client_id=1562932609909264404&amp;scope=bot%20applications.commands&amp;permissions=1099511720964">Añadir a Discord</a>
+        </div>
       </div>
-      <div class="capsula">
-        <p>Gratis para siempre<span>7 días de Premium al añadirlo</span></p>
-        <a class="btn" href="https://discord.com/oauth2/authorize?client_id=1562932609909264404&amp;scope=bot%20applications.commands&amp;permissions=1099511720964">Añadir a Discord</a>
-      </div>
+      <div class="spam" aria-hidden="true" style="--c:#8a5a2b" data-x="-46" data-y="-26" data-r="-7"><b>N</b>Gana 300 USD diarios sin invertir: discord.gg/gana-ya</div>
+      <div class="spam" aria-hidden="true" style="--c:#4a5a9e" data-x="46" data-y="-30" data-r="6"><b>K</b>Free Nitro gratis aquí: dlscord-nitro.gift</div>
+      <div class="spam" aria-hidden="true" style="--c:#7d3f63" data-x="-48" data-y="22" data-r="5"><b>R</b>Casino MrBeast: usa mi promo code BEAST</div>
+      <div class="spam" aria-hidden="true" style="--c:#2f7a5a" data-x="48" data-y="16" data-r="-6"><b>T</b>Robux gratis, reclama aquí: bit.ly/3xRbx</div>
+      <div class="spam" aria-hidden="true" style="--c:#a04545" data-x="-10" data-y="58" data-r="4"><b>J</b>Únete a mi servidor: discord.gg/fiesta</div>
+      <p class="cuenta" id="cuenta" aria-hidden="true"><strong>0</strong>mensajes de spam frenados</p>
+      <p class="palabras" id="palabras" aria-hidden="true"><span>Borra.</span><span>Avisa.</span><span>Registra.</span></p>
     </div>
   </section>
 
-  <section class="sec carbon" id="funciones">
+  <section class="frase" aria-label="Cómo decide">
+    <div class="wrap"><p id="frase"><i>Lee</i> <i>cada</i> <i>mensaje,</i> <i>también</i> <i>los</i> <i>editados</i> <i>y</i> <i>los</i> <i>reenviados.</i> <i>Suma</i> <i>las</i> <i>señales.</i> <i>Y</i> <i>si</i> <i>es</i> <i class="r">spam,</i> <i>lo</i> <i>borra,</i> <i>explica</i> <i>por</i> <i>qué</i> <i>y</i> <i>te</i> <i>deja</i> <i>el</i> <i>registro.</i></p></div>
+  </section>
+
+  <section class="sec" id="funciones" style="padding-top:0">
     <div class="wrap" id="modulos">
-      <h2>Así trabaja en tu servidor</h2>
-      <p class="intro">Ya cuida XSCraft, una comunidad de Minecraft con más de 800 miembros. Estos son mensajes de ejemplo.</p>
-
+      <div class="cab"><h2 class="rv">Trabaja mientras tú juegas</h2><p class="intro rv" style="--d:1">Ya cuida XSCraft, una comunidad de Minecraft con más de 800 miembros. Los mensajes de abajo son ejemplos.</p></div>
       <div class="mosaico">
-        <article class="tj ancha">
-          <div>
-            <h3>Borra el spam y te cuenta por qué</h3>
-            <p class="d">El mensaje desaparece. Tu staff ve en el canal de registro quién lo escribió, dónde, cuántos puntos sumó y qué hizo el bot.</p>
-          </div>
-          <div class="dc">
-            <div class="m">
-              <div class="av"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" fill="#e11d2e"/><path d="M16 7l7 2.6v6.2c0 4.4-3 7.400-7 8.700-4-1.300-7-4.300-7-8.700V9.600z" fill="none" stroke="#fff" stroke-width="2"/></svg></div>
-              <div>
-                <p class="q">XSOOW BOT<b>APP</b><i>hoy, 15:03</i></p>
-                <div class="emb">
-                  <strong>Spam detectado</strong>
-                  <dl>
-                    <div class="t"><dt>Usuario</dt><dd>@nuevo_user_88</dd></div>
-                    <div><dt>Canal</dt><dd>#general</dd></div>
-                    <div><dt>Puntos</dt><dd>7</dd></div>
-                    <div class="t"><dt>Motivos</dt><dd>Invitación a grupo o servidor<br>Promesa de dinero</dd></div>
-                    <div class="t"><dt>Acción</dt><dd>Mensaje borrado</dd></div>
-                  </dl>
-                </div>
-              </div>
-            </div>
-          </div>
+        <article class="tj c7 rv">
+          <div><h3>Borra el spam y te cuenta por qué</h3><p class="d">Tu staff ve quién fue, dónde, cuántos puntos sumó y qué hizo el bot.</p></div>
+          <div class="demo"><div class="dc">
+            <div class="m d1"><div class="av" style="background:#8a5a2b" aria-hidden="true">N</div><div><p class="q">nuevo_user_88<i>hoy, 15:03</i></p><p><span class="tacha">Gana 300 USD diarios sin invertir. Entra ya: discord.gg/gana-ya</span></p></div></div>
+            <div class="m d2"><div class="av"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#e11d2e"/><path d="M16 6l8 3v7c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V9z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><path d="M12 16.5l3 3 5-6" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><p class="q">XSOOW BOT<b>APP</b><i>hoy, 15:03</i></p><div class="emb"><strong>Spam detectado</strong><dl class="d3"><div><dt>Canal</dt><dd>#general</dd></div><div><dt>Puntos</dt><dd>7</dd></div><div><dt>Acción</dt><dd>Mensaje borrado</dd></div><div class="t"><dt>Motivos</dt><dd>Invitación a otro servidor, promesa de dinero</dd></div></dl></div></div></div>
+          </div></div>
         </article>
-
-        <article class="tj">
-          <h3>Le explica al usuario qué pasó</h3>
-          <p class="d">Recibe un aviso por privado con el motivo. Si fue un error, sabe a quién escribir.</p>
-          <div class="dc">
-            <div class="m">
-              <div class="av"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" fill="#e11d2e"/><path d="M16 7l7 2.6v6.2c0 4.4-3 7.400-7 8.700-4-1.300-7-4.300-7-8.700V9.600z" fill="none" stroke="#fff" stroke-width="2"/></svg></div>
-              <div>
-                <p class="q">XSOOW BOT<b>APP</b><i>hoy, 15:03</i></p>
-                <p>Tu mensaje fue eliminado porque parecía spam.</p>
-                <p><strong>Motivo:</strong> invitación a otro servidor o grupo, promesa de dinero</p>
-                <p>Si fue un error, avisa a un moderador.</p>
-              </div>
-            </div>
-          </div>
+        <article class="tj c5 rv" style="--d:1">
+          <div><h3>Le explica al usuario qué pasó</h3><p class="d">Un aviso por privado con el motivo. Si fue un error, sabe a quién escribir.</p></div>
+          <div class="demo"><div class="dc"><div class="m"><div class="av"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#e11d2e"/><path d="M16 6l8 3v7c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V9z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><path d="M12 16.5l3 3 5-6" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><p class="q">XSOOW BOT<b>APP</b></p><div class="dm-b"><div class="escribe" aria-hidden="true"><i></i><i></i><i></i></div><div class="dm-t"><p>Tu mensaje fue eliminado porque parecía spam.</p><p><strong>Motivo:</strong> invitación a otro servidor, promesa de dinero.</p><p>Si fue un error, avisa a un moderador.</p></div></div></div></div></div></div>
         </article>
-
-        <article class="tj" id="revisar">
-          <h3>Te dice si algo es una estafa</h3>
-          <p class="d">Cualquiera puede pegar un mensaje o enlace en <code>/revisar</code>, o mandárselo al bot por privado, antes de abrirlo.</p>
-          <div class="dc">
-            <div class="m">
-              <div class="av"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" fill="#e11d2e"/><path d="M16 7l7 2.6v6.2c0 4.4-3 7.400-7 8.700-4-1.300-7-4.300-7-8.700V9.600z" fill="none" stroke="#fff" stroke-width="2"/></svg></div>
-              <div>
-                <p class="q">XSOOW BOT<b>APP</b><i>hoy, 15:12</i></p>
-                <div class="emb">
-                  <strong>Casi seguro es una estafa</strong>
-                  <p>No abras el enlace, no respondas y no des ningún dato.</p>
-                  <ul><li>Se hace pasar por discord.com</li><li>Usa frases típicas de estafas</li></ul>
-                </div>
-                <p class="priv">Solo tú puedes ver esta respuesta</p>
-              </div>
-            </div>
-          </div>
+        <article class="tj c12 rv" id="revisar">
+          <div><h3>¿Es una estafa? Pregúntale antes de abrir</h3><p class="d">Cualquiera pega un enlace en <code>/revisar</code> o se lo manda al bot por privado.</p></div>
+          <div class="demo"><p class="falso">d<em>l</em>scord.com</p><p><b>Casi seguro es una estafa.</b> Se hace pasar por discord.com.</p></div>
         </article>
-
-        <article class="tj">
-          <div><span class="etq">Premium</span></div>
-          <h3>El castigo sube si reincide</h3>
-          <p class="d">Pasa de borrar a silenciar y banear. Tú decides desde cuántos puntos banea.</p>
-          <div class="dc">
-            <ol class="esc">
-              <li><b>1</b>Mensaje borrado y aviso por privado</li>
-              <li><b>2</b>Silencio, más largo cada vez</li>
-              <li><b>3</b>Baneo, si lo activas</li>
-            </ol>
-          </div>
+        <article class="tj c4 rv">
+          <div><span class="etq">Premium</span><h3>El castigo sube si reincide</h3></div>
+          <div class="demo"><ol class="esc"><li data-n="1" style="--i:0">Borra<span>y avisa por privado</span></li><li data-n="2" style="--i:1">Silencia<span>más tiempo cada vez</span></li><li data-n="3" style="--i:2">Banea<span>desde los puntos que elijas</span></li></ol></div>
         </article>
-
-        <article class="tj">
-          <div><span class="etq">Premium</span></div>
-          <h3>Reconoce imágenes de spam</h3>
-          <p class="d">Cuando tu staff marca una imagen como spam, el bot la aprende y frena las parecidas.</p>
-          <div class="dc">
-            <div class="m">
-              <div class="av" aria-hidden="true">N</div>
-              <div><p class="q">nuevo_user_88<i>hoy, 15:40</i></p><p class="foto">Imagen de spam</p></div>
-            </div>
-            <div class="m">
-              <div class="av"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" fill="#e11d2e"/><path d="M16 7l7 2.6v6.2c0 4.4-3 7.400-7 8.700-4-1.300-7-4.300-7-8.700V9.600z" fill="none" stroke="#fff" stroke-width="2"/></svg></div>
-              <div><p class="q">XSOOW BOT<b>APP</b></p><p>Imagen igual a spam conocido. Mensaje borrado.</p></div>
-            </div>
-          </div>
+        <article class="tj c4 rv" style="--d:1">
+          <div><span class="etq">Premium</span><h3>Reconoce imágenes de spam</h3></div>
+          <div class="demo"><div class="foto" aria-hidden="true">CASINO<small>Usa el código BEAST</small></div><p class="foto-r"><b>Mensaje borrado.</b> Igual a spam conocido.</p></div>
+        </article>
+        <article class="tj c4 rv" style="--d:2">
+          <div><h3>Mira cuánto ha frenado</h3><p class="d">Con <code>/estadisticas</code> ves los últimos 7 y 30 días.</p></div>
+          <div class="demo"><div class="barras" aria-hidden="true"><i style="--v:34;--i:0"></i><i style="--v:52;--i:1"></i><i style="--v:28;--i:2"></i><i style="--v:66;--i:3"></i><i style="--v:44;--i:4"></i><i style="--v:58;--i:5"></i><i style="--v:92;--i:6"></i></div><p>Semana de ejemplo</p></div>
         </article>
       </div>
     </div>
@@ -424,90 +467,38 @@ footer a:hover { color: var(--porcelana); text-decoration: underline; }
 
   <section class="sec papel" id="detecta">
     <div class="wrap">
-      <h2>Qué detecta</h2>
-      <p class="intro">Cada mensaje suma puntos según sus señales. El bot solo actúa cuando pasa el límite que tú eliges.</p>
-      <div class="modulo">
-        <div class="modulo-a">
-          <div>
-            <h3>Los puntos deciden</h3>
-            <p class="intro">Con la sensibilidad media, borra desde 3 puntos. Con Premium, silencia desde 6. Las cuentas nuevas y quien reincide suman más.</p>
-          </div>
-          <div id="medidor">
-            <p class="frase">«Gana 300 USD diarios sin invertir. Entra ya: discord.gg/gana-ya»</p>
-            <ul class="suma">
-              <li>Invitación a otro servidor<b>+4</b></li>
-              <li>Promesa de dinero<b>+3</b></li>
-            </ul>
-            <div class="marcador"><strong id="total">7</strong><span>puntos</span><p><b>Mensaje borrado</b><br>Pasa el límite de 3</p></div>
-          </div>
+      <div class="cab"><h2 class="rv">Suma puntos, no adivina</h2><p class="intro rv" style="--d:1">Toca un mensaje y mira cuántos puntos le da el bot con la sensibilidad media.</p></div>
+      <div class="det rv">
+        <div class="ops" id="ops" role="group" aria-label="Mensajes de ejemplo">
+          <button type="button" aria-pressed="true">Gana 300 USD diarios sin invertir. Entra ya: discord.gg/gana-ya</button>
+          <button type="button" aria-pressed="false">Free Nitro gratis aquí: dlscord-nitro.gift</button>
+          <button type="button" aria-pressed="false">Robux gratis, reclama aquí: bit.ly/3xRbx</button>
+          <button type="button" aria-pressed="false">Mira este video: youtube.com/watch?v=abc</button>
         </div>
-        <ul class="fichas">
-          <li><strong>Invitaciones</strong><span>Enlaces a otros grupos de Discord, Telegram y WhatsApp.</span></li>
-          <li><strong>Enlaces no permitidos</strong><span>Acortadores, dominios sospechosos y sitios que no están en tu lista.</span></li>
-          <li><strong>Estafas típicas</strong><span>Casinos, Nitro gratis, falsos sorteos y promesas de dinero.</span></li>
-          <li><strong>Imitaciones</strong><span>Sitios que se hacen pasar por Discord, Steam o Roblox.</span></li>
-          <li><strong>Mensajes editados y reenviados</strong><span>Escribir «hola» y cambiarlo por spam ya no funciona.</span></li>
-          <li><strong>Menciones masivas</strong><span>Mensajes con @everyone o con cinco menciones o más.</span></li>
-          <li><span class="etq">Premium</span><strong>Imágenes de spam</strong><span>Reconoce las que ya se marcaron, aunque cambie el texto.</span></li>
-          <li><span class="etq">Premium</span><strong>Dominios con letras falsas</strong><span>Cualquier sitio conocido escrito con letras parecidas, como la «а» rusa.</span></li>
-          <li><span class="etq">Premium</span><strong>Ráfagas y repetidos</strong><span>Muchos mensajes seguidos o el mismo en varios canales.</span></li>
-        </ul>
+        <div class="marcador" id="marcador">
+          <div class="n"><strong id="total">7</strong><span>puntos</span></div>
+          <div class="regla" aria-hidden="true"><i></i><b style="left:25%" data-t="3 borra"></b><b style="left:50%" data-t="6 silencia, con Premium"></b></div>
+          <div aria-live="polite"><ul class="sen" id="sen"><li>Invitación a otro servidor<b>+4</b></li><li>Promesa de dinero<b>+3</b></li></ul><p class="fallo" id="fallo">Mensaje borrado</p></div>
+        </div>
       </div>
-    </div>
-  </section>
-
-  <section class="sec" id="empezar">
-    <div class="wrap">
-      <h2>Listo en tres pasos</h2>
-      <p class="intro">Arranca en modo prueba: avisa, pero no borra ni castiga. Así ves si acierta antes de dejarlo actuar.</p>
-      <ol class="pasos">
-        <li><h3>1. Añade el bot</h3><p>Elige tu servidor en el enlace de invitación. Necesitas permiso para administrarlo.</p><div class="hueco"></div><p class="cmd">XSOOW BOT se unió a tu servidor</p></li>
-        <li><h3>2. Elige el registro</h3><p>Un canal privado de tu staff donde el bot deja cada detección.</p><div class="hueco"></div><p class="cmd">/setup logs:#canal-del-staff</p></li>
-        <li><h3>3. Actívalo de verdad</h3><p>Revisa el registro unos días. Cuando te convenza, apaga el modo prueba.</p><div class="hueco"></div><p class="cmd">/prueba activar:No</p></li>
-      </ol>
-    </div>
-  </section>
-
-  <section class="sec carbon" id="comandos">
-    <div class="wrap">
-      <h2>Todos los comandos</h2>
-      <p class="intro">Se escriben dentro de Discord. Casi todo se puede cambiar también desde el panel web.</p>
-      <div class="cmds">
-        <div class="grupo"><h3>Para empezar</h3><dl>
-          <div><dt><code>/setup</code></dt><dd>Configura el bot y elige el canal de registro</dd></div>
-          <div><dt><code>/estado</code></dt><dd>Muestra la configuración y los permisos</dd></div>
-          <div><dt><code>/estadisticas</code></dt><dd>Cuánto spam frenó en 7 y 30 días</dd></div>
-          <div><dt><code>/revisar</code></dt><dd>Te dice si un mensaje o enlace parece estafa</dd></div>
-          <div><dt><code>/ayuda</code></dt><dd>La lista de comandos dentro de Discord</dd></div>
-        </dl></div>
-        <div class="grupo" id="falsos"><h3>Si borra algo que no debía</h3><dl>
-          <div><dt><code>/perdonar</code></dt><dd>Quita el silencio y borra los avisos de alguien</dd></div>
-          <div><dt><code>/dominio</code></dt><dd>Permite un sitio web en todo el servidor</dd></div>
-          <div><dt><code>/canal-libre</code></dt><dd>Permite enlaces e imágenes en un canal</dd></div>
-          <div><dt><code>/sensibilidad</code></dt><dd>Qué tan estricto es: bajo, medio o alto</dd></div>
-          <div><dt><code>/prueba</code></dt><dd>Vuelve al modo que avisa sin borrar ni castigar</dd></div>
-        </dl></div>
-        <div class="grupo"><h3>Con Premium</h3><dl>
-          <div><dt><code>/castigo</code></dt><dd>Minutos de silencio; crecen si reincide</dd></div>
-          <div><dt><code>/baneo</code></dt><dd>Activa el baneo automático para spam grave</dd></div>
-          <div><dt><code>/palabra</code></dt><dd>Añade o quita palabras de spam propias</dd></div>
-          <div><dt><code>/vigilar</code></dt><dd>Elige en qué canales o categorías actúa</dd></div>
-        </dl></div>
-        <div class="grupo"><h3>Equipo y plan</h3><dl>
-          <div><dt><code>/staff</code></dt><dd>Decide si el bot también vigila a tu equipo</dd></div>
-          <div><dt><code>/vigilar-todos</code></dt><dd>Vuelve a vigilar todo el servidor</dd></div>
-          <div><dt><code>/premium info</code></dt><dd>Tu plan actual, qué incluye y los precios</dd></div>
-          <div><dt><code>/premium pay</code></dt><dd>Cómo pagar y el ID de tu servidor</dd></div>
-        </dl></div>
-      </div>
+      <ul class="fichas">
+        <li class="rv"><strong>Invitaciones</strong><span>Enlaces a otros grupos de Discord, Telegram y WhatsApp.</span></li>
+        <li class="rv" style="--d:1"><strong>Enlaces no permitidos</strong><span>Acortadores, dominios sospechosos y sitios que no están en tu lista.</span></li>
+        <li class="rv" style="--d:2"><strong>Estafas típicas</strong><span>Casinos, Nitro gratis, falsos sorteos y promesas de dinero.</span></li>
+        <li class="rv"><strong>Imitaciones</strong><span>Sitios que se hacen pasar por Discord, Steam o Roblox.</span></li>
+        <li class="rv" style="--d:1"><strong>Editados y reenviados</strong><span>Escribir «hola» y cambiarlo por spam no funciona.</span></li>
+        <li class="rv" style="--d:2"><strong>Menciones masivas</strong><span>Mensajes con @everyone o con cinco menciones o más.</span></li>
+        <li class="rv"><strong>Imágenes de spam<span class="etq">Premium</span></strong><span>Reconoce las que ya se marcaron, aunque cambie el texto.</span></li>
+        <li class="rv" style="--d:1"><strong>Letras falsas<span class="etq">Premium</span></strong><span>Sitios conocidos escritos con letras parecidas, como la «а» rusa.</span></li>
+        <li class="rv" style="--d:2"><strong>Ráfagas y repetidos<span class="etq">Premium</span></strong><span>Muchos mensajes seguidos o el mismo en varios canales.</span></li>
+      </ul>
     </div>
   </section>
 
   <section class="sec" id="panel">
     <div class="wrap">
-      <h2>Tu bot, desde la web</h2>
-      <p class="intro">Entra con Discord y cambia los ajustes sin escribir comandos. Solo ves los servidores donde tienes permiso.</p>
-      <div class="vista" role="img" aria-label="Ejemplo del panel: lista de servidores, modo prueba, sensibilidad, canal de registro y sitios permitidos">
+      <div class="cab"><h2 class="rv">Contrólalo desde la web</h2><p class="intro rv" style="--d:1">Entra con Discord y cambia los ajustes sin escribir comandos. Solo ves los servidores donde tienes permiso.</p></div>
+      <div class="vista" id="vista" role="img" aria-label="Ejemplo del panel: lista de servidores, modo prueba, sensibilidad, canal de registro y sitios permitidos">
         <div class="lado" aria-hidden="true"><div class="sv on"><i>M</i>Mi servidor</div><div class="sv"><i>C</i>Comunidad</div></div>
         <div class="mesa" aria-hidden="true">
           <div class="caja"><b>Comportamiento</b><div class="fila"><span>Modo prueba</span><span class="inter"></span></div><div class="fila"><span>Ignorar al staff</span><span class="inter on"></span></div></div>
@@ -520,56 +511,49 @@ footer a:hover { color: var(--porcelana); text-decoration: underline; }
     </div>
   </section>
 
+  <section class="sec carbon" id="empezar">
+    <div class="wrap">
+      <div class="cab"><h2 class="rv">Listo en tres pasos</h2><p class="intro rv" style="--d:1">Arranca en modo prueba: avisa, pero no borra ni castiga. Así ves si acierta antes de dejarlo actuar.</p></div>
+      <ol class="pasos">
+        <li class="rv"><h3>Añade el bot</h3><p>Elige tu servidor. Necesitas permiso para administrarlo.</p><span class="cmd" data-escribe>XSOOW BOT se unió a tu servidor</span></li>
+        <li class="rv"><h3>Elige el registro</h3><p>Un canal privado de tu staff donde el bot deja cada detección.</p><span class="cmd" data-escribe>/setup logs:#canal-del-staff</span></li>
+        <li class="rv"><h3>Actívalo de verdad</h3><p>Cuando el registro te convenza, apaga el modo prueba.</p><span class="cmd" data-escribe>/prueba activar:No</span></li>
+      </ol>
+    </div>
+  </section>
+
   <section class="sec claro" id="planes">
     <div class="wrap">
-      <h2>Planes</h2>
-      <p class="intro">El plan gratis no caduca. Premium se paga por servidor y no se renueva solo.</p>
+      <div class="cab"><h2 class="rv">Gratis de verdad. Premium si quieres.</h2><p class="intro rv" style="--d:1">El plan gratis no caduca. Premium se paga por servidor y no se renueva solo.</p></div>
       <div class="planes">
-        <div class="plan">
-          <h3>Gratis</h3>
-          <p class="sub">Para frenar el spam básico.</p>
-          <ul class="lista">
-            <li>Borra invitaciones, enlaces y estafas</li>
-            <li>Revisa mensajes editados y reenviados</li>
-            <li>Avisa al usuario con el motivo</li>
-            <li>Registro y estadísticas para tu staff</li>
-            <li>Todos los controles contra errores</li>
-          </ul>
+        <div class="plan rv">
+          <h3>Gratis</h3><p class="sub">Para frenar el spam básico.</p>
+          <ul class="lista"><li>Borra invitaciones, enlaces y estafas</li><li>Revisa mensajes editados y reenviados</li><li>Avisa al usuario con el motivo</li><li>Registro y estadísticas para tu staff</li><li>Todos los controles contra errores</li></ul>
           <a class="btn" href="https://discord.com/oauth2/authorize?client_id=1562932609909264404&amp;scope=bot%20applications.commands&amp;permissions=1099511720964">Añadir a Discord</a>
         </div>
-        <div class="plan pro">
-          <h3>Premium</h3>
-          <p class="sub">Para que el bot trabaje solo. 7 días gratis al añadirlo.</p>
-          <ul class="lista">
-            <li>Todo lo del plan gratis</li>
-            <li>Silencio y baneo automáticos que crecen si reincide</li>
-            <li>Reconoce y aprende imágenes de spam</li>
-            <li>Letras falsas, ráfagas y mensajes repetidos</li>
-            <li>Palabras propias y canales vigilados a tu elección</li>
-            <li>Soporte directo</li>
-          </ul>
-          <dl class="precios">
-            <div><dt>1 mes</dt><dd>US$1.99<small>unos 8.000 COP</small></dd></div>
-            <div><dt>6 meses</dt><dd>US$9.99<small>unos 40.000 COP</small></dd></div>
-            <div><dt>1 año</dt><dd>US$17.99<small>unos 72.000 COP</small></dd></div>
-          </dl>
+        <div class="plan pro rv" style="--d:1">
+          <h3>Premium</h3><p class="sub">Para que el bot trabaje solo. 7 días gratis al añadirlo.</p>
+          <ul class="lista"><li>Todo lo del plan gratis</li><li>Silencio y baneo automáticos que crecen si reincide</li><li>Reconoce y aprende imágenes de spam</li><li>Letras falsas, ráfagas y mensajes repetidos</li><li>Palabras propias y canales vigilados a tu elección</li><li>Soporte directo</li></ul>
+          <dl class="precios"><div><dt>1 mes</dt><dd>US$1.99<small>unos 8.000 COP</small></dd></div><div><dt>6 meses</dt><dd>US$9.99<small>unos 40.000 COP</small></dd></div><div><dt>1 año</dt><dd>US$17.99<small>unos 72.000 COP</small></dd></div></dl>
           <p class="nota">Precio por servidor. La prueba se da una sola vez por servidor y por dueño; al terminar, sigues en el plan gratis.</p>
         </div>
       </div>
-      <div class="pago">
-        <h3>Cómo pagar Premium</h3>
-        <p>Una persona comprueba que el dinero llegó antes de activar tu plan, así que no es inmediato.</p>
-        <ol>
-          <li>Escribe <code>/premium pay</code> en tu servidor. Verás los planes y tu ID de servidor.</li>
-          <li>Paga por Nequi al número que aparece ahí. Fuera de Colombia, escribe a XSoow.</li>
-          <li>Envía a XSoow el comprobante, el ID del servidor y el plan.</li>
-          <li>Cuando se confirme el pago, Premium se activa en tu servidor.</li>
-        </ol>
+      <div class="pago rv">
+        <div><h3>Cómo pagar Premium</h3><p>Una persona comprueba que el dinero llegó antes de activar tu plan, así que no es inmediato.</p></div>
+        <ol><li>Escribe /premium pay en tu servidor. Verás los planes y tu ID de servidor.</li><li>Paga por Nequi al número que aparece ahí. Fuera de Colombia, escribe a XSoow.</li><li>Envía a XSoow el comprobante, el ID del servidor y el plan.</li><li>Cuando se confirme el pago, Premium se activa en tu servidor.</li></ol>
       </div>
     </div>
   </section>
 
-  <section class="sec" id="preguntas">
+  <section class="sec" id="comandos">
+    <div class="wrap">
+      <div class="cab"><h2 class="rv">Todos los comandos</h2><p class="intro rv" style="--d:1">Se escriben dentro de Discord. Casi todo se puede cambiar también desde el panel.</p></div>
+      <div class="tabs" id="tabs" role="tablist" aria-label="Grupos de comandos" hidden><button type="button" role="tab" id="t-g-empezar" aria-controls="g-empezar" aria-selected="true">Para empezar</button><button type="button" role="tab" id="t-falsos" aria-controls="falsos" aria-selected="false">Si se equivoca</button><button type="button" role="tab" id="t-g-premium" aria-controls="g-premium" aria-selected="false">Con Premium</button><button type="button" role="tab" id="t-g-equipo" aria-controls="g-equipo" aria-selected="false">Equipo y plan</button></div>
+      <div class="grupo" id="g-empezar" role="tabpanel" aria-labelledby="t-g-empezar"><h3>Para empezar</h3><dl><div style="--i:0"><dt><code>/setup</code></dt><dd>Configura el bot y elige el canal de registro</dd></div><div style="--i:1"><dt><code>/estado</code></dt><dd>Muestra la configuración y los permisos</dd></div><div style="--i:2"><dt><code>/revisar</code></dt><dd>Te dice si un mensaje o enlace parece estafa</dd></div><div style="--i:3"><dt><code>/estadisticas</code></dt><dd>Cuánto spam frenó en 7 y 30 días</dd></div><div style="--i:4"><dt><code>/ayuda</code></dt><dd>La lista de comandos dentro de Discord</dd></div></dl></div><div class="grupo" id="falsos" role="tabpanel" aria-labelledby="t-falsos"><h3>Si se equivoca</h3><dl><div style="--i:0"><dt><code>/perdonar</code></dt><dd>Quita el silencio y borra los avisos de alguien</dd></div><div style="--i:1"><dt><code>/dominio</code></dt><dd>Permite un sitio web en todo el servidor</dd></div><div style="--i:2"><dt><code>/canal-libre</code></dt><dd>Permite enlaces e imágenes en un canal</dd></div><div style="--i:3"><dt><code>/sensibilidad</code></dt><dd>Qué tan estricto es: bajo, medio o alto</dd></div><div style="--i:4"><dt><code>/prueba</code></dt><dd>Vuelve al modo que avisa sin borrar ni castigar</dd></div></dl></div><div class="grupo" id="g-premium" role="tabpanel" aria-labelledby="t-g-premium"><h3>Con Premium</h3><dl><div style="--i:0"><dt><code>/castigo</code></dt><dd>Minutos de silencio; crecen si reincide</dd></div><div style="--i:1"><dt><code>/baneo</code></dt><dd>Activa el baneo automático para spam grave</dd></div><div style="--i:2"><dt><code>/palabra</code></dt><dd>Añade o quita palabras de spam propias</dd></div><div style="--i:3"><dt><code>/vigilar</code></dt><dd>Elige en qué canales o categorías actúa</dd></div></dl></div><div class="grupo" id="g-equipo" role="tabpanel" aria-labelledby="t-g-equipo"><h3>Equipo y plan</h3><dl><div style="--i:0"><dt><code>/staff</code></dt><dd>Decide si el bot también vigila a tu equipo</dd></div><div style="--i:1"><dt><code>/vigilar-todos</code></dt><dd>Vuelve a vigilar todo el servidor</dd></div><div style="--i:2"><dt><code>/premium info</code></dt><dd>Tu plan actual, qué incluye y los precios</dd></div><div style="--i:3"><dt><code>/premium pay</code></dt><dd>Cómo pagar y el ID de tu servidor</dd></div></dl></div>
+    </div>
+  </section>
+
+  <section class="sec carbon" id="preguntas">
     <div class="wrap preg">
       <h2>Preguntas frecuentes</h2>
       <div>
@@ -585,33 +569,30 @@ footer a:hover { color: var(--porcelana); text-decoration: underline; }
     </div>
   </section>
 
-  <section class="sec carbon" id="soporte">
+  <section class="sec" id="soporte" style="padding-bottom:0">
     <div class="wrap">
-      <h2>Habla con una persona</h2>
+      <div class="cab"><h2 class="rv">Habla con una persona</h2></div>
       <div class="dos">
-        <div><h3>Soporte directo</h3><p>Escribe a XSoow por Discord. Incluye el ID de tu servidor y qué pasó.</p><a class="btn borde" href="https://discord.com/users/1299461377366167683">Escribir a XSoow</a></div>
-        <div><h3>¿Pagas desde fuera de Colombia?</h3><p>Nequi solo funciona en Colombia. Di tu país y el plan, y XSoow te indica otro medio de pago.</p><a class="btn borde" href="https://discord.com/users/1299461377366167683">Pedir otro medio de pago</a></div>
+        <div class="rv"><h3>Soporte directo</h3><p>Escribe a XSoow por Discord. Incluye el ID de tu servidor y qué pasó.</p><a class="btn borde" href="https://discord.com/users/1299461377366167683">Escribir a XSoow</a></div>
+        <div class="rv" style="--d:1"><h3>¿Pagas desde fuera de Colombia?</h3><p>Nequi solo funciona en Colombia. Di tu país y el plan, y XSoow te indica otro medio de pago.</p><a class="btn borde" href="https://discord.com/users/1299461377366167683">Pedir otro medio de pago</a></div>
       </div>
     </div>
   </section>
 
   <section class="cierre" id="empezamos">
     <div class="wrap">
-      <h2>Pruébalo sin que borre nada</h2>
-      <p class="intro">Empieza en modo prueba y actívalo cuando te convenza.</p>
-      <a class="btn" href="https://discord.com/oauth2/authorize?client_id=1562932609909264404&amp;scope=bot%20applications.commands&amp;permissions=1099511720964">Añadir a Discord</a>
+      <h2 class="rv">Pruébalo sin que borre nada</h2>
+      <p class="intro rv" style="--d:1">Empieza en modo prueba y actívalo cuando te convenza.</p>
+      <p class="rv" style="--d:2"><a class="btn" href="https://discord.com/oauth2/authorize?client_id=1562932609909264404&amp;scope=bot%20applications.commands&amp;permissions=1099511720964">Añadir a Discord</a></p>
     </div>
+    <img src="escudo.webp" width="1200" height="1200" alt="" loading="lazy">
   </section>
 </main>
 
 <footer>
   <div class="wrap">
     <p>Hecho por XSoow</p>
-    <nav aria-label="Enlaces legales y contacto">
-      <a href="terminos.html">Términos de servicio</a>
-      <a href="privacidad.html">Privacidad</a>
-      <a href="https://discord.com/users/1299461377366167683">Contacto en Discord</a>
-    </nav>
+    <nav aria-label="Enlaces legales y contacto"><a href="terminos.html">Términos de servicio</a><a href="privacidad.html">Privacidad</a><a href="https://discord.com/users/1299461377366167683">Contacto en Discord</a></nav>
   </div>
 </footer>
 </body>

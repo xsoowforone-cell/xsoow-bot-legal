@@ -182,6 +182,7 @@
       try {
         const d = await api(ruta('/logs')), firma = JSON.stringify(d);
         if (S.gid !== gid || firma === ultimo) return;
+        if (ultimo) $('#vista').classList.remove('entra');
         ultimo = firma; caja.replaceChildren(...mensajes(d));
       } catch (e) { ultimo = ''; caja.replaceChildren(h('p', { class: 'mut' }, e.message)); }
     };
@@ -193,7 +194,13 @@
 
   const PESTANAS = [['general', 'General', vGeneral], ['canales', 'Canales', vCanales], ['sitios', 'Sitios', vSitios], ['palabras', 'Palabras', vPalabras], ['usuarios', 'Usuarios', vUsuarios], ['registro', 'Registro', vRegistro]];
 
-  function pintar() {
+  /* Pestaña, servidor y nivel activos se deslizan de un sitio a otro */
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function pintar(entra) {
+    if (quieto || !document.startViewTransition || document.hidden) return dibuja(entra === true);
+    document.startViewTransition(() => dibuja(entra === true));
+  }
+  function dibuja(entra) {
     const g = S.guilds.find(x => x.id === S.gid), admin = g.nivel >= 2;
     const tabs = PESTANAS.filter(t => admin || t[0] === 'usuarios' || t[0] === 'registro');
     if (!tabs.some(t => t[0] === S.tab)) S.tab = tabs[0][0];
@@ -202,7 +209,8 @@
     const foco = document.activeElement && document.activeElement.getAttribute('data-k');
     $('#cabeza').replaceChildren(h('h1', null, S.st.nombre), h('span', { class: 'etq' + (premium() ? ' pro' : '') }, { premium: 'Premium', prueba: 'Prueba de Premium', gratis: 'Plan gratis' }[S.st.plan] || S.st.plan));
     if (!admin) $('#cabeza').append(h('p', { class: 'mut' }, 'Entraste como staff: puedes perdonar usuarios y ver el registro.'));
-    $('#pestanas').replaceChildren(...tabs.map(t => h('button', { type: 'button', 'data-k': 't-' + t[0], 'aria-current': t[0] === S.tab ? 'page' : null, onclick: () => { S.tab = t[0]; pintar(); } }, t[1])));
+    $('#pestanas').replaceChildren(...tabs.map(t => h('button', { type: 'button', 'data-k': 't-' + t[0], 'aria-current': t[0] === S.tab ? 'page' : null, onclick: () => { S.tab = t[0]; pintar(true); } }, t[1])));
+    $('#vista').classList.toggle('entra', entra && !quieto);
     $('#vista').replaceChildren(tabs.find(t => t[0] === S.tab)[2]());
     pintaServidores();
     const e = foco && document.querySelector('[data-k="' + foco + '"]');
@@ -221,7 +229,7 @@
     try {
       const st = await api('/api/guild/' + encodeURIComponent(id));
       if (turno !== S.turno) return;
-      S.st = st; S.gid = id; guarda('xs_gid', id); pintar();
+      S.st = st; S.gid = id; guarda('xs_gid', id); pintar(true);
     } catch (e) { aviso(e.message, true); }
   }
 
@@ -266,6 +274,11 @@
       guarda('xs_ida', '1');
     });
     $('#salir').addEventListener('click', salir);
+    if (!quieto) addEventListener('pointermove', e => {
+      if ($('#entrada').hidden) return;
+      const i = $('#entrada img').style;
+      i.setProperty('--px', (e.clientX / innerWidth * 2 - 1).toFixed(3)); i.setProperty('--py', (e.clientY / innerHeight * 2 - 1).toFixed(3));
+    }, { passive: true });
 
     if (datos.get('error')) aviso('No se pudo entrar con Discord. Inténtalo otra vez.', true);
     if (!S.tok) return verEntrada(nuevo ? 'Por seguridad, pulsa «Entrar con Discord» desde esta página.' : '');
